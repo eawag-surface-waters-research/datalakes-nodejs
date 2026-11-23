@@ -267,14 +267,19 @@ syncFileList = async (bucket_name, host, group, repository, repo_id) => {
       reject(e);
     }
   });
-  fs.writeFileSync(`/tmp/filelist_${id}.json`, JSON.stringify(bucket_files));
-  const fileStream = fs.createReadStream(`/tmp/filelist_${id}.json`);
+  const tmpFile = `/tmp/filelist_${id}.json`;
+  fs.writeFileSync(tmpFile, JSON.stringify(bucket_files));
+  const fileStream = fs.createReadStream(tmpFile);
   const uploadParams = {
     Bucket: bucket_name,
     Body: fileStream,
     Key: `${host}/${group}/${repository}/filelist.json`,
   };
-  return s3.upload(uploadParams).promise();
+  try {
+    return await s3.upload(uploadParams).promise();
+  } finally {
+    fs.unlink(tmpFile, () => {});
+  }
 };
 
 const sendStatus = async (bucket, id, message) => {};
