@@ -162,14 +162,18 @@ router.get("/:id", async (req, res, next) => {
         var variables = [];
         var attributes = [];
         try {
-          variables = JSON.parse(JSON.stringify(nc.root.variables));
-        } catch (e) {
-          variables = parseNCproperties(nc.root.variables);
-        }
-        try {
-          attributes = JSON.parse(JSON.stringify(nc.root.attributes));
-        } catch (e) {
-          attributes = parseNCproperties(nc.root.attributes);
+          try {
+            variables = JSON.parse(JSON.stringify(nc.root.variables));
+          } catch (e) {
+            variables = parseNCproperties(nc.root.variables);
+          }
+          try {
+            attributes = JSON.parse(JSON.stringify(nc.root.attributes));
+          } catch (e) {
+            attributes = parseNCproperties(nc.root.attributes);
+          }
+        } finally {
+          nc.close();
         }
         res.status(200).send({ variables, attributes });
       } else {

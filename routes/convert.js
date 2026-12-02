@@ -60,6 +60,14 @@ parseTime = (arr, id) => {
 
 ss_parseNC = (filelink, variables) => {
   var nc = new netcdf4.File(filelink, "r");
+  try {
+    return ss_parseNCFile(nc, variables);
+  } finally {
+    nc.close();
+  }
+};
+
+ss_parseNCFile = (nc, variables) => {
   var length0;
   var length1;
   var ndims;
@@ -230,6 +238,14 @@ listMatch = (l1, l2) => {
 
 parseNC = (filelink, variables) => {
   var nc = new netcdf4.File(filelink, "r");
+  try {
+    return parseNCFile(nc, variables);
+  } finally {
+    nc.close();
+  }
+};
+
+parseNCFile = (nc, variables) => {
   var outdata = {};
   var out = {
     mindatetime: -9999,
